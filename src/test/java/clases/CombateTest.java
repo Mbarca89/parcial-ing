@@ -24,10 +24,7 @@ class CombateTest {
 
     @BeforeEach
     void mostrarPruebaActual(TestInfo testInfo) {
-        String nombreMetodo = testInfo.getTestMethod()
-                .map(method -> method.getName())
-                .orElse("prueba desconocida");
-        System.out.println("- Ejecutando: " + nombreMetodo);
+        System.out.println("- Ejecutando: " + testInfo.getDisplayName());
     }
 
     @AfterEach
@@ -41,7 +38,7 @@ class CombateTest {
         System.out.println("-----------------------------------------------------");
     }
 
-    @ParameterizedTest(name = "Caso {index}: ofensiva={0}, vida inicial={1}, vida esperada={2}")
+    @ParameterizedTest(name = "Vida del enemido: {1}. Al atacar con {0} de ofensiva, la vida final deberia ser {2}")
     @CsvSource({
             "30, 100, 70, false",
             "100, 100, 0, true",

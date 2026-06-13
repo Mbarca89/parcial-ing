@@ -4,6 +4,7 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInfo;
 
@@ -24,10 +25,7 @@ class MochilaTest {
     @BeforeEach
     void prepararPrueba(TestInfo testInfo) {
         mochila = new Mochila();
-        String nombreMetodo = testInfo.getTestMethod()
-                .map(method -> method.getName())
-                .orElse("prueba desconocida");
-        System.out.println("- Ejecutando: " + nombreMetodo);
+        System.out.println("- Ejecutando: " + testInfo.getDisplayName());
     }
 
     @AfterEach
@@ -44,6 +42,7 @@ class MochilaTest {
 
 
     @Test
+    @DisplayName("Al guardar 3 objetos en una mochila vacia, deberia quedar llena")
     void testGuardarTresObjetosEnMochilaVacia() {
         assertTrue(mochila.guardar(new Comida("Manzana")));
         assertTrue(mochila.guardar(new Comida("Pan")));
@@ -54,6 +53,7 @@ class MochilaTest {
     }
 
     @Test
+    @DisplayName("Al intentar guardar un cuarto objeto, la mochila deberia rechazarlo")
     void testRechazarCuartoObjetoEnMochilaLlena() {
         llenarMochila();
 
@@ -64,6 +64,7 @@ class MochilaTest {
     }
 
     @Test
+    @DisplayName("Al ampliar la capacidad a 4, deberia permitir guardar un cuarto objeto")
     void testGuardarMasObjetosAlAmpliarMochila() {
         llenarMochila();
 
